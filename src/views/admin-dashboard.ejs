@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<section class="dashboard">
+    <h1>🛡️ Admin Dashboard</h1>
+    <p class="subtitle">Logged in as <strong><%= user.username %></strong> (administrator)</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p class="stat-number"><%= stats.totalUsers %></p>
+        </div>
+        <div class="stat-card">
+            <h3>Admins</h3>
+            <p class="stat-number"><%= stats.admins %></p>
+        </div>
+        <div class="stat-card">
+            <h3>Regular Users</h3>
+            <p class="stat-number"><%= stats.regularUsers %></p>
+        </div>
+    </div>
+
+    <h2>Recent Users</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(u => { %>
+                <tr>
+                    <td><%= u.id %></td>
+                    <td><%= u.username %></td>
+                    <td><%= u.email %></td>
+                    <td><span class="role-badge role-<%= u.role %>"><%= u.role %></span></td>
+                    <td><%= u.created_at %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a href="/admin/users" class="btn btn-primary">Manage All Users</a>
+        <a href="/admin/audit" class="btn btn-secondary">View Audit Log</a>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

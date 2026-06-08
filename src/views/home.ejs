@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+    <h1>Secure Web Application</h1>
+    <p class="lead">A demonstration of secure software engineering — STRIDE threat modeling, DREAD risk assessment, AES encryption, bcrypt hashing, RBAC, and more.</p>
+    <% if (!user) { %>
+        <div class="cta">
+            <a href="/auth/register" class="btn btn-primary">Get Started</a>
+            <a href="/auth/login" class="btn btn-secondary">Login</a>
+        </div>
+    <% } else { %>
+        <div class="cta">
+            <a href="<%= user.role === 'admin' ? '/admin/dashboard' : '/user/dashboard' %>" class="btn btn-primary">Go to Dashboard</a>
+        </div>
+    <% } %>
+</section>
+
+<section class="features">
+    <h2>Security Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🔑 Authentication</h3>
+            <p>bcrypt password hashing (12 rounds), JWT tokens, secure session management.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🛡️ Authorization</h3>
+            <p>Role-based access control (RBAC) with Admin/User separation.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🔐 Encryption</h3>
+            <p>AES-256-GCM authenticated encryption for sensitive data at rest.</p>
+        </div>
+        <div class="feature-card">
+            <h3>✅ Input Validation</h3>
+            <p>express-validator + validator.js + DOMPurify sanitization.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🚫 Rate Limiting</h3>
+            <p>Brute-force protection: 5 login attempts / 15 min, account lockout.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🪖 Helmet Headers</h3>
+            <p>CSP, HSTS, X-Frame-Options, X-Content-Type-Options, and more.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📜 Audit Logging</h3>
+            <p>All security events logged to file + database for traceability.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎯 Threat Modeling</h3>
+            <p>STRIDE methodology + DREAD risk scoring (see /docs).</p>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

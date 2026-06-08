@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="dashboard">
+    <h1>User Dashboard</h1>
+    <p class="subtitle">Welcome, <strong><%= user.username %></strong>!</p>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>Account Info</h3>
+            <ul>
+                <li><strong>Username:</strong> <%= userDetails.username %></li>
+                <li><strong>Email:</strong> <%= userDetails.email %></li>
+                <li><strong>Role:</strong> <%= userDetails.role %></li>
+                <li><strong>Joined:</strong> <%= userDetails.created_at %></li>
+                <li><strong>Last login:</strong> <%= userDetails.last_login || 'First login' %></li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h3>Quick Actions</h3>
+            <a href="/user/vault" class="btn btn-primary">🔐 Open My Vault</a>
+            <p><small>Store sensitive data encrypted with AES-256-GCM.</small></p>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
